@@ -1,6 +1,6 @@
 # InspiredTax · Design Decision Register (master list)
 
-**Version:** R7 · 2026-11-30 · maintained by Antigravity.
+**Version:** R8 · 2026-11-30 · maintained by Antigravity.
 **Purpose:** the single list of everything the owner and the AI partners will decide, in which batch, and what's already settled. Any AI helping the owner MUST check this list before answering "should we decide X?".
 
 ---
@@ -40,8 +40,8 @@
 | 4 | Selection, controls and tap feedback | **Ruled (R5)** | Components inside pages |
 | 5 | Containers, feedback and motion | **Ruled (R6)** | Cards, sheets, snackbars, transitions |
 | 6 | Data entry and saving | **Ruled (R7)** | Keypad, fields, save and undo |
-| 7 | Heroes and page compositions | **Next** | Assembles 1–6 into pages |
-| 8 | Flows, onboarding and page order | Open | Assembles pages into journeys |
+| 7 | Heroes and page compositions | **Ruled (R8)** | Assembles 1–6 into pages |
+| 8 | Flows, onboarding and page order | **Next** | Assembles pages into journeys |
 
 ---
 
@@ -170,27 +170,27 @@
 | 6.12 | Field labels | **Ruled (R7)** | **Fixed label (`≥ 12 px`) always above the box (with right-hand slot for `6.4` delta pill)** |
 | 6.13 | Example/placeholder text | **Ruled (R7)** | **Muted grey hint in spaced Rand format (`"e.g. R 25 000"`)** |
 
-### Batch 7: Heroes and page compositions
+### Batch 7: Heroes and page compositions — **Ruled (R8, frozen)**
 
-| ID | Item | Status | Now | Options |
-|---|---|---|---|---|
-| 7.0 | Rule: one hero figure per screen (G1) | Confirm | Partly | ★ adopt as a hard rule |
-| 7.1 | Dashboard composition | Open, core | Comp C (quick row → ring → checklist → reward → tiles → return line) | A · B statement-first · C · ⚡ ★ **"One answer, one next step"**: the giant refund/owe figure, a progress line, ONE "Next: add medical aid" button, everything else below the fold |
-| 7.2 | Dashboard hero form | Open | Progress ring | ring · statement · ⚡ progress line under the number |
-| 7.3 | `.quick` 3-tile row above the hero | Confirm (OD-4) | Kept for code reasons | ★ remove or move below; fix the code anchor instead |
-| 7.4 | Reward strip | Open | Row | ★ row under the hero |
-| 7.5 | Next-step checklist | Open | List | ★ show 1 next step + "3 more" |
-| 7.6 | Income/Deductions overview | Confirm (UXR2-5 donut) | Donut + legend + total | ★ keep · ⚡ statement list with inline bars |
-| 7.7 | Tax Return page (currently 5 versions of the answer) | Open, core | 5 blocks | ★ one answer + one statement (waterfall), the rest collapsed |
-| 7.8 | Provisional page | Confirm (B6/D8) | IRP6 hero + timeline | ★ keep, trim duplicate cards (currently 7) |
-| 7.9 | Projection page | Confirm (B7/D9) | Bar chart | ★ keep |
-| 7.10 | Optimise page | Open | Hero + list | ★ biggest saving first |
-| 7.11 | Profile page (4 sections) | Confirm (D10) | — | — |
-| 7.12 | Charts style (donut thickness, labels, legends) | Open | — | ★ thin donut, centre total, tappable legend |
-| 7.13 | Statement / waterfall style | Open | Waterfall | ★ ledger lines with right-aligned tabular amounts |
-| 7.14 | Goal-lens effect on Dashboard | Confirm (LENS-1) | Reorders | ★ keep |
-| 7.15 | Premium/paywall presentation | Confirm (B1, B3, D11) | — | Look only |
-| 7.16 | Backup page and risk nudge | Confirm (B4/B5) | — | Look only |
+| ID | Item | Status | Ruling (R8) |
+|---|---|---|---|
+| 7.0 | Rule: one hero figure per screen (`G1`) | **Ruled (R8)** | **Hard rule across every screen (`G1`)** |
+| 7.1 | Dashboard composition | **Ruled (R8)** | **D — "One answer, one next step"**: giant Refund/Owe hero + progress line + ONE `"Next: …"` primary CTA + quiet reward strip + Fjord area tiles below |
+| 7.2 | Dashboard hero form | **Ruled (R8)** | **Clean horizontal progress line directly under the giant `Space Grotesk` Rand hero figure** |
+| 7.3 | `.quick` 3-tile row above the hero | **Ruled (R8)** | **Removed from above the hero (and update the code/test anchor cleanly instead of `OD-4`)** |
+| 7.4 | Reward strip | **Ruled (R8)** | **Quiet single row just below the hero card with Kat (`5.14 A`)** |
+| 7.5 | Next-step checklist | **Ruled (R8)** | **Show 1 next step in the hero CTA + quiet `"+ N more"` sheet trigger** |
+| 7.6 | Income/Deductions overview | **Ruled (R8 / `UXR2-5`)** | **Thin Donut + centre total + tappable legend in Fjord shades (`1.11`)** |
+| 7.7 | Tax Return page (was 5 versions of the answer) | **Ruled (R8)** | **One hero answer + one interactive SARS Assessment Ledger waterfall (tap any line to trace sources & formula in a bottom sheet per `G2`), rates & brackets collapsed below (`5.3`)** |
+| 7.8 | Provisional page | **Ruled (R8 / `B6/D8`)** | **Keep IRP6 hero + timeline; trim duplicate cards (down from 7)** |
+| 7.9 | Projection page | **Ruled (R8 / `B7/D9`)** | **Keep bar chart (re-tinted to Fjord hues `1.11`)** |
+| 7.10 | Optimise page | **Ruled (R8)** | **Single hero potential saving + opportunities sorted biggest Rand saving first** |
+| 7.11 | Profile page (4 sections) | **Ruled (R8 / `D10`)** | **Keep 4 sections, restyled to R2–R7 cards & segmented controls** |
+| 7.12 | Charts style (donut thickness, labels, legends) | **Ruled (R8)** | **Thin donut, centre total, tappable legend, Fjord area shades (`1.11`)** |
+| 7.13 | Statement / waterfall style | **Ruled (R8 / `G4`)** | **Ledger lines with right-aligned tabular amounts (`.00` cents per `2.4`)** |
+| 7.14 | Goal-lens effect on Dashboard | **Ruled (R8 / `LENS-1`)** | **Keep — reorders/prioritises your Dashboard `"Next: …"` action** |
+| 7.15 | Premium/paywall presentation | **Ruled (`B1, B3, D11`)** | **Behaviour locked; look restyled only** |
+| 7.16 | Backup page and risk nudge | **Ruled (`B4/B5`)** | **Behaviour locked; look restyled (pairs with `3.12` More dot)** |
 
 ### Batch 8: Flows, onboarding and page order
 
