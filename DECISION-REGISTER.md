@@ -1,6 +1,6 @@
 # InspiredTax · Design Decision Register (master list)
 
-**Version:** R6 · 2026-11-30 · maintained by Antigravity.
+**Version:** R7 · 2026-11-30 · maintained by Antigravity.
 **Purpose:** the single list of everything the owner and the AI partners will decide, in which batch, and what's already settled. Any AI helping the owner MUST check this list before answering "should we decide X?".
 
 ---
@@ -39,8 +39,8 @@
 | 3 | Shell and navigation | **Ruled (R4)** | Sets the space every page gets |
 | 4 | Selection, controls and tap feedback | **Ruled (R5)** | Components inside pages |
 | 5 | Containers, feedback and motion | **Ruled (R6)** | Cards, sheets, snackbars, transitions |
-| 6 | Data entry and saving | **Next** | Keypad, fields, save and undo |
-| 7 | Heroes and page compositions | Open | Assembles 1–6 into pages |
+| 6 | Data entry and saving | **Ruled (R7)** | Keypad, fields, save and undo |
+| 7 | Heroes and page compositions | **Next** | Assembles 1–6 into pages |
 | 8 | Flows, onboarding and page order | Open | Assembles pages into journeys |
 
 ---
@@ -152,23 +152,23 @@
 | 5.14 | Kat mascot's role | **Ruled (R6)** | **Reward row and empty states only (quiet; removed from lock/sign-in)** |
 | 5.15 | In-page section headers and dividers | **Ruled (R6)** | **Small UPPERCASE eyebrow (`2.10`) + breathing space, no divider lines** |
 
-### Batch 6: Data entry and saving
+### Batch 6: Data entry and saving — **Ruled (R7, frozen)**
 
-| ID | Item | Status | Now | Options |
-|---|---|---|---|---|
-| 6.1 | Number keypad look and layout (000, ⌫, Clear, Done, Prev/Next) | Open, core | App keypad | ★ phone-dialler style, large keys, Done in accent |
-| 6.2 | Own keypad vs phone keyboard for amounts | Ruled (D5 B), pending 0.4 phone test | — | — |
-| 6.3 | Active field highlight while typing | Open | Highlight + label visible | ★ accent outline + label stays visible above the pad |
-| 6.4 | Showing the tax effect while typing | Open | Impact bar | ★ inline "+R 1 240 refund" under the field · ⚡ the answer pill (3.7) animates |
-| 6.5 | Save model (Done saves, outside tap saves, Keep/Discard) | Ruled (S1, A8) | — | Look only |
-| 6.6 | Saved confirmation | Open (**Leaning R2**) | Tick (see 1.4) | ★ quiet neutral tick that fades out cleanly (no toast), matching 1.4 · optional subtle haptic |
-| 6.7 | Undo/Redo affordance | Open | Snackbar | ★ snackbar Undo; Redo in the ⋮ menu |
-| 6.8 | Validation and errors | Open | Red text | ★ inline under the field, error colour + icon, plain words |
-| 6.9 | Date entry | Ruled (D2: Day/Month/Year) | — | Look only |
-| 6.10 | Steppers (e.g. medical members) | Open | Stepper | ★ − / + buttons at 48 px |
-| 6.11 | Text input bar (Prev/Next over the phone keyboard) | Open | IME bar | ★ keep, compact |
-| 6.12 | Field labels | Open | Above | ★ label above, hint below · floating labels |
-| 6.13 | Example/placeholder text | Open | Mixed | ★ "e.g. R 25 000" grey hint |
+| ID | Item | Status | Ruling (R7) |
+|---|---|---|---|
+| 6.1 | Number keypad look and layout (`000`, `⌫`, `Clear`, `Done`, `Prev/Next`) | **Ruled (R7)** | **Compact 4-column keypad (`1–9` + side `⌫`, `Clear`, tall brand-cyan `Done`; `Prev/Next` on editing bar above)** |
+| 6.2 | Own keypad vs phone keyboard for amounts | **Ruled (`D5 B`, pending `0.4` test)** | **Custom keypad for amounts (`D5 B`); look via `6.1`** |
+| 6.3 | Active field highlight while typing | **Ruled (R7)** | **`2 px` brand cyan outline + label stays visible above the keypad** |
+| 6.4 | Showing the tax effect while typing | **Ruled (R7)** | **Compact green/red inline delta pill right next to the active field label while typing + `3.7` editing live outcome bar** |
+| 6.5 | Save model (`Done` saves, outside tap saves, `Keep/Discard`) | **Ruled (`S1` / `A8`)** | **Behaviour locked (`S1`/`A8`); look restyled only** |
+| 6.6 | Saved confirmation | **Ruled (R7)** | **Quiet neutral tick (`1.4`) that fades out cleanly (no toast) + double-tick haptic (`4.14`)** |
+| 6.7 | Undo/Redo affordance | **Ruled (R7)** | **Snackbar `Undo` (`5.7`) + `Redo` in the `⋮` menu** |
+| 6.8 | Validation and errors | **Ruled (R7)** | **Inline directly under the field, error/amber tone + warning icon, plain words** |
+| 6.9 | Date entry | **Ruled (`D2`: Day/Month/Year)** | **Behaviour locked (`D2`); look restyled only** |
+| 6.10 | Steppers (e.g. medical members) | **Ruled (R7)** | **`− / +` buttons at `48×48 px` with tabular count in the centre** |
+| 6.11 | Text input bar (`Prev/Next` over the phone keyboard) | **Ruled (R7)** | **Keep compact IME bar above text inputs** |
+| 6.12 | Field labels | **Ruled (R7)** | **Fixed label (`≥ 12 px`) always above the box (with right-hand slot for `6.4` delta pill)** |
+| 6.13 | Example/placeholder text | **Ruled (R7)** | **Muted grey hint in spaced Rand format (`"e.g. R 25 000"`)** |
 
 ### Batch 7: Heroes and page compositions
 
