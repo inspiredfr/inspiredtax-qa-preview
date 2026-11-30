@@ -1,6 +1,6 @@
 # InspiredTax · Design Decision Register (master list)
 
-**Version:** R8 · 2026-11-30 · maintained by Antigravity.
+**Version:** R9 · 2026-11-30 · maintained by Antigravity.
 **Purpose:** the single list of everything the owner and the AI partners will decide, in which batch, and what's already settled. Any AI helping the owner MUST check this list before answering "should we decide X?".
 
 ---
@@ -41,7 +41,7 @@
 | 5 | Containers, feedback and motion | **Ruled (R6)** | Cards, sheets, snackbars, transitions |
 | 6 | Data entry and saving | **Ruled (R7)** | Keypad, fields, save and undo |
 | 7 | Heroes and page compositions | **Ruled (R8)** | Assembles 1–6 into pages |
-| 8 | Flows, onboarding and page order | **Next** | Assembles pages into journeys |
+| 8 | Flows, onboarding and page order | **Ruled (R9)** | Assembles pages into journeys |
 
 ---
 
@@ -192,22 +192,22 @@
 | 7.15 | Premium/paywall presentation | **Ruled (`B1, B3, D11`)** | **Behaviour locked; look restyled only** |
 | 7.16 | Backup page and risk nudge | **Ruled (`B4/B5`)** | **Behaviour locked; look restyled (pairs with `3.12` More dot)** |
 
-### Batch 8: Flows, onboarding and page order
+### Batch 8: Flows, onboarding and page order — **Ruled (R9, frozen)**
 
-| ID | Item | Status | Now | Options |
-|---|---|---|---|---|
-| 8.1 | Welcome screen | Open, core | Compact (34 px logo) | v4 compact · `onboarding-redesign-v2` (8.36.1 style) · ⚡ "number first": the welcome screen asks your salary and shows an instant rough refund before anything else |
-| 8.2 | Onboarding structure | Open, core | 4 steps | ★ 4 steps · ⚡ one question per screen, with the estimate building live at the top as you answer |
-| 8.3 | Question style (tick what applies, blank = No) | Ruled (ONBOARD-1) | — | + a "None of these" row? (Open) |
-| 8.4 | Rough-figures step | Ruled (D7) | — | Look only |
-| 8.5 | First-estimate reveal | Open | Statement | ★ number lands + "here's how" statement |
-| 8.6 | PIN timing (after answers) | Ruled (A13 B) | — | Look only |
-| 8.7 | Skip path | Ruled (D9 C) | — | — |
-| 8.8 | Residency gate | Locked behaviour (fixed) / Open copy | — | — |
-| 8.9 | Page order inside each tab | Open | — | ★ order by how often used |
-| 8.10 | Year-end close-out and submitted years | Ruled (B9a/B9b) | — | Look only |
-| 8.11 | Navigation depth | Open | Up to 3 levels | ★ max 2 levels below a tab |
-| 8.12 | Fate of the `onboarding-redesign-v2` mockup | Open | On its own branch | Decided by 8.1/8.2 |
+| ID | Item | Status | Ruling (R9) |
+|---|---|---|---|
+| 8.1 | Welcome screen | **Ruled (R9)** | **`v4` compact welcome (`A`) → flows straight into `onboarding-redesign-v2` (`B`, restyled to R2–R8), pulling `C`'s live estimate preview into Steps 3–4** |
+| 8.2 | Onboarding structure | **Ruled (R9)** | **4-step `onboarding-redesign-v2` flow (restyled to R2–R8) with live estimate building in Steps 3–4** |
+| 8.3 | Question style (tick what applies, blank = No) | **Ruled (`ONBOARD-1` / R9)** | **Pure `"tick what applies, leave blank if none"` (`ONBOARD-1`); no extra `"None of these"` row** |
+| 8.4 | Rough-figures step | **Ruled (`D7`)** | **Behaviour locked (`D7`); look restyled to R2–R7** |
+| 8.5 | First-estimate reveal | **Ruled (R9)** | **Hero number lands (`5.13`) + `"Here's how"` ledger statement (`G4`)** |
+| 8.6 | PIN timing (after answers) | **Ruled (`A13 B`)** | **Behaviour locked (`A13 B`); look restyled (no Kat on lock screen per `5.14`)** |
+| 8.7 | Skip path | **Ruled (`D9 C`)** | **Behaviour locked (`D9 C`); quiet text action on Welcome** |
+| 8.8 | Residency gate | **Locked behaviour / Ruled (R9) copy** | **Residency gate behaviour locked; plain copy (`2.11`) with segmented `No \| Yes` pill (`4.8`)** |
+| 8.9 | Page order inside each tab | **Ruled (R9)** | **Order sub-tabs by everyday frequency (`Overview` first, then most-used SA taxpayer items)** |
+| 8.10 | Year-end close-out and submitted years | **Ruled (`B9a/B9b`)** | **Behaviour locked (`B9a/B9b`); look restyled only** |
+| 8.11 | Navigation depth | **Ruled (R9)** | **Max 2 levels below a tab (`Tab → Detail → Sheet/Form`)** |
+| 8.12 | Fate of the `onboarding-redesign-v2` mockup | **Ruled (R9)** | **Adopt into the main app (restyled to R2–R8 tokens/components per `8.1`/`8.2`)** |
 
 ---
 
