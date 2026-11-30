@@ -1,6 +1,6 @@
 # InspiredTax · Design Decision Register (master list)
 
-**Version:** R5 · 2026-11-30 · maintained by Antigravity.
+**Version:** R6 · 2026-11-30 · maintained by Antigravity.
 **Purpose:** the single list of everything the owner and the AI partners will decide, in which batch, and what's already settled. Any AI helping the owner MUST check this list before answering "should we decide X?".
 
 ---
@@ -38,8 +38,8 @@
 | 2 | Type, icons and numbers | **Ruled (R3)** | Affects every element, after colour |
 | 3 | Shell and navigation | **Ruled (R4)** | Sets the space every page gets |
 | 4 | Selection, controls and tap feedback | **Ruled (R5)** | Components inside pages |
-| 5 | Containers, feedback and motion | **Next** | Cards, sheets, snackbars, transitions |
-| 6 | Data entry and saving | Open | Keypad, fields, save and undo |
+| 5 | Containers, feedback and motion | **Ruled (R6)** | Cards, sheets, snackbars, transitions |
+| 6 | Data entry and saving | **Next** | Keypad, fields, save and undo |
 | 7 | Heroes and page compositions | Open | Assembles 1–6 into pages |
 | 8 | Flows, onboarding and page order | Open | Assembles pages into journeys |
 
@@ -132,25 +132,25 @@
 | 4.14 | Haptics vocabulary | **Ruled (R5)** | **Light tick on select/nav/keypad, double tick on save, firm pulse on delete/error + Display off-switch** |
 | 4.15 | Long-press on rows | **Ruled (R5)** | **Long-press triggers light haptic tick and opens quick edit / `⋮` action sheet (keeping visible `⋮` button for accessibility)** |
 
-### Batch 5: Containers, feedback and motion
+### Batch 5: Containers, feedback and motion — **Ruled (R6, frozen)**
 
-| ID | Item | Status | Now | Options |
-|---|---|---|---|---|
-| 5.1 | Card style (padding, border, radius from 1.9) | Open | Mixed | ★ one card style + one "hero" variant |
-| 5.2 | Spacing scale | Open | Mixed | ★ 4/8 px grid, 16 px page margins |
-| 5.3 | Expandable/collapsible cards: look, chevron, default, memory | Open, core | Mixed | ★ chevron right, rotates; closed by default; remembers state · ⚡ "peek" (show 2 lines, tap to expand) |
-| 5.4 | List rows (64 px), row actions (⋮ vs swipe) | Confirm (A15) | ⋮ + swipe | ★ keep |
-| 5.5 | How capture forms open | Open, core | Modals + pages | ★ bottom sheets for short forms, full page for long ones · ⚡ everything in rising sheets, never a page jump |
-| 5.6 | Confirm dialogs | Ruled (A9 rule) / Open look | — | ★ centred, amber destructive button on the right |
-| 5.7 | Snackbars and toasts (place, duration, Undo) | Open | Bottom | ★ above the nav, 5 s, Undo on the right |
-| 5.8 | Empty states | Open | Text + Add | ★ one line + Add button · ⚡ Kat mascot illustrations |
-| 5.9 | Loading and skeletons | Open | — | ★ ghost lines that fill in |
-| 5.10 | Page transitions | Confirm (DEL-03) | Slide + fade 220 ms + ambient glow | ★ ⚡ "snappy budget": all motion ≤ 180 ms, no decorative motion |
-| 5.11 | Row expands into its page (container transform) | Confirm (C2) | 240 ms | ★ keep, faster |
-| 5.12 | Count-ups on figures | Confirm (limited) | 320 ms on action | ★ only when your edit changes the figure |
-| 5.13 | Celebration moments (complete return, refund) | Open | None (D8) | ★ a small check burst on completion · ⚡ the hero number "lands" with one haptic |
-| 5.14 | Kat mascot's role | Open | Reward row | ★ reward and empty states only · remove |
-| 5.15 | In-page section headers and dividers | Open | Mixed | ★ small label + space, no lines |
+| ID | Item | Status | Ruling (R6) |
+|---|---|---|---|
+| 5.1 | Card style (padding, border, radius from 1.9) | **Ruled (R6)** | **One card style (`16 px` radius, `16 px` padding, `1 px` hairline border) + one "hero" variant** |
+| 5.2 | Spacing scale | **Ruled (R6)** | **`4/8 px` grid, `16 px` page margins** |
+| 5.3 | Expandable/collapsible cards: look, chevron, default, memory | **Ruled (R6)** | **Hybrid** — closed by default + rotating `›` chevron (remembers state) for detail breakdowns; **Peek** (2 summary lines visible) on key summary cards |
+| 5.4 | List rows (`64 px`), row actions (`⋮` vs swipe) | **Ruled (R6 / A15)** | **`64 px` min height, `⋮` menu + swipe (plus `4.15` long-press)** |
+| 5.5 | How capture forms open | **Ruled (R6)** | **Rising bottom sheets (`24 px` radius) for short forms (1–4 fields); dedicated full page for long multi-code forms (e.g. IRP5)** |
+| 5.6 | Confirm dialogs | **Ruled (A9 / R6)** | **Centred `16 px` card, plain question, amber destructive button (`4.11`) on the right** |
+| 5.7 | Snackbars and toasts (place, duration, Undo) | **Ruled (R6)** | **Above the bottom nav, `5 s` duration, `Undo` link on the right** |
+| 5.8 | Empty states | **Ruled (R6)** | **One plain line + Tonal `+ Add` button + quiet Kat mark (matching `5.14`)** |
+| 5.9 | Loading and skeletons | **Ruled (R6)** | **Quiet ghost lines that fill in** |
+| 5.10 | Page transitions | **Ruled (R6)** | **"Snappy budget": all motion `≤ 180 ms`, zero decorative idle loops, respects *Reduce motion*** |
+| 5.11 | Row expands into its page (container transform) | **Ruled (R6 / C2)** | **Keep container transform, sped up to `≤ 180 ms` (`5.10`)** |
+| 5.12 | Count-ups on figures | **Ruled (R6)** | **Only animate (`≤ 180 ms`) when your own edit changes the figure** |
+| 5.13 | Celebration moments (complete return, refund) | **Ruled (R6)** | **Hero number "lands" (`180 ms` settle) + double-tick haptic (`4.14`) + Dark-only hero glow (`1.6`)** |
+| 5.14 | Kat mascot's role | **Ruled (R6)** | **Reward row and empty states only (quiet; removed from lock/sign-in)** |
+| 5.15 | In-page section headers and dividers | **Ruled (R6)** | **Small UPPERCASE eyebrow (`2.10`) + breathing space, no divider lines** |
 
 ### Batch 6: Data entry and saving
 
@@ -212,7 +212,7 @@
 ---
 
 ## 4. Cross-cutting rules (adopted as batches rule them)
-G1 one hero per screen · G2 every figure opens to its source · G3 effect shown while typing · G4 statements read as ledgers · no raw colour values outside tokens · one component per pattern (one row, one card, one chip) · motion budget (from 5.10) · chrome budget ≤ 120 px combined at 360×740 (from 3.2) · max ONE primary CTA per screen (from 4.10).
+G1 one hero per screen · G2 every figure opens to its source · G3 effect shown while typing · G4 statements read as ledgers · no raw colour values outside tokens · one component per pattern (one row, one card, one chip) · motion budget ≤ 180 ms, no decorative motion (from 5.10) · chrome budget ≤ 120 px combined at 360×740 (from 3.2) · max ONE primary CTA per screen (from 4.10).
 
 ## 5. Ruling Card (filled in at the end of each session)
 
