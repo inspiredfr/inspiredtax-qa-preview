@@ -1,6 +1,6 @@
 # InspiredTax · Design Decision Register (master list)
 
-**Version:** R4 · 2026-11-30 · maintained by Antigravity.
+**Version:** R5 · 2026-11-30 · maintained by Antigravity.
 **Purpose:** the single list of everything the owner and the AI partners will decide, in which batch, and what's already settled. Any AI helping the owner MUST check this list before answering "should we decide X?".
 
 ---
@@ -37,8 +37,8 @@
 | 1 | Personality, colour, surfaces and glow | **Ruled (R2)** | Affects every element |
 | 2 | Type, icons and numbers | **Ruled (R3)** | Affects every element, after colour |
 | 3 | Shell and navigation | **Ruled (R4)** | Sets the space every page gets |
-| 4 | Selection, controls and tap feedback | **Next** | Components inside pages |
-| 5 | Containers, feedback and motion | Open | Cards, sheets, snackbars, transitions |
+| 4 | Selection, controls and tap feedback | **Ruled (R5)** | Components inside pages |
+| 5 | Containers, feedback and motion | **Next** | Cards, sheets, snackbars, transitions |
 | 6 | Data entry and saving | Open | Keypad, fields, save and undo |
 | 7 | Heroes and page compositions | Open | Assembles 1–6 into pages |
 | 8 | Flows, onboarding and page order | Open | Assembles pages into journeys |
@@ -112,25 +112,25 @@
 | 3.12 | Backup/offline status indicator | **Ruled (R4)** | **Small status dot on More tab only when at risk** |
 | 3.13 | Five nav destinations and their order | **Ruled (MORE-1)** | **Five nav destinations and order frozen (`MORE-1`)** |
 
-### Batch 4: Selection, controls and tap feedback
+### Batch 4: Selection, controls and tap feedback — **Ruled (R5, frozen)**
 
-| ID | Item | Status | Now | Options |
-|---|---|---|---|---|
-| 4.1 | Selectable row layout (icon, text, control) | Open | Icon chip + text | ★ icon left, text, control right · ⚡ big tappable cards in a 2-column grid for short lists |
-| 4.2 | **Selected-state cue** | Open, core | 3.b: icon fills in, no tick | visible tick box · 3.b · ★ row fills with a light accent tint + a bold tick (readable at a glance, passes accessibility) · ⚡ the whole row inverts (solid accent, dark text) |
-| 4.3 | Rest (unselected) state | Open | — | ★ plain row, hairline divider |
-| 4.4 | **Pressed / tap feedback** (all buttons and rows) | Open, core | Ripple + lip bounce | ripple · ★ quick press-in (scale 0.97, 90 ms) + haptic tick · lip bounce |
-| 4.5 | Disabled state | Open | Mixed | ★ 40% opacity + "why" hint when tapped |
-| 4.6 | Focus ring (keyboard / TalkBack) | Open | One ring | ★ 2 px accent ring, offset 2 px |
-| 4.7 | Single choice vs multiple choice: visually different | Open | Same look | ★ radio dot for single, tick for multiple |
-| 4.8 | Yes/No questions | Confirm (blank = No) | Tick box | ★ tick · segmented Yes/No · switch |
-| 4.9 | Switches | Open | Mixed | ★ Material 3 switch in the accent colour |
-| 4.10 | Button hierarchy (primary / tonal / outline / text) | Open | 3 kinds | ★ max ONE primary per screen; primary full-width at the bottom of flows |
-| 4.11 | Destructive buttons | Ruled (C4 amber) | — | Restyle only |
-| 4.12 | Chips and pills (status, filters, still-to-add) | Open | Mixed | ★ one chip style, three tones |
-| 4.13 | ⓘ info buttons behaviour | Open | Opens sheet | ★ open a bottom sheet |
-| 4.14 | Haptics vocabulary | Open (new) | None | ⚡ ★ light tick on select, double tick on save, firm on delete, off-switch in Display |
-| 4.15 | Long-press on rows | Open (new) | — | ★ none (⋮ menu exists) · ⚡ long-press = quick edit |
+| ID | Item | Status | Ruling (R5) |
+|---|---|---|---|
+| 4.1 | Selectable row layout (icon, text, control) | **Ruled (R5)** | **Hybrid** — full-width rows by default (`REFLOW-1` safe); 2-column tappable cards for 2–4 short-label pickers (collapses to 1 column at 200% text) |
+| 4.2 | **Selected-state cue** | **Ruled (R5)** | **Soft cyan tint + crisp cyan border + right `✓` badge + left icon switches from outline (at rest) to filled (when selected)** |
+| 4.3 | Rest (unselected) state | **Ruled (R5)** | **Plain row (`1 px` hairline border), outline icon in muted tone, empty control** |
+| 4.4 | **Pressed / tap feedback** (all buttons and rows) | **Ruled (R5)** | **Quick press-in (`scale 0.97`, `90 ms`) + haptic tick (no lip bounce)** |
+| 4.5 | Disabled state | **Ruled (R5)** | **`40%` opacity + tapping shows a plain *"why"* hint** |
+| 4.6 | Focus ring (keyboard / TalkBack) | **Ruled (R5)** | **`2 px` brand cyan ring, `2 px` offset** |
+| 4.7 | Single choice vs multiple choice: visually different | **Ruled (R5)** | **Segmented pill bar for 2–3 short single choices; `◉` radio rows for 4+ single choices; `✓` cards/rows (4.2) for multi-select** |
+| 4.8 | Yes/No questions | **Ruled (R5)** | **Material 3 switch for settings; segmented `No \| Yes` pill for critical tax rules; `✓` tick row for optional *"tick if applies (blank = No)"* flags** |
+| 4.9 | Switches | **Ruled (R5)** | **Material 3 switch in brand cyan (`#1ADDE3` Dark / `#097C82` Light)** |
+| 4.10 | Button hierarchy (primary / tonal / outline / text) | **Ruled (R5)** | **Strict hierarchy — max ONE full-width Primary CTA per screen, plus Tonal, Outline/Text, and Amber destructive (4.11)** |
+| 4.11 | Destructive buttons | **Ruled (C4 / R5)** | **Amber (`C4`) — restyled to `14 px` radius (1.9) + `4.4` press-in** |
+| 4.12 | Chips and pills (status, filters, still-to-add) | **Ruled (R5)** | **One full-pill shape (1.9), three tones only — Neutral (default/still-to-add), Cyan (active), Amber/Outcome (warnings or SARS money only, per 1.3)** |
+| 4.13 | ⓘ info buttons behaviour | **Ruled (R5)** | **Always opens a rising bottom sheet** |
+| 4.14 | Haptics vocabulary | **Ruled (R5)** | **Light tick on select/nav/keypad, double tick on save, firm pulse on delete/error + Display off-switch** |
+| 4.15 | Long-press on rows | **Ruled (R5)** | **Long-press triggers light haptic tick and opens quick edit / `⋮` action sheet (keeping visible `⋮` button for accessibility)** |
 
 ### Batch 5: Containers, feedback and motion
 
@@ -212,7 +212,7 @@
 ---
 
 ## 4. Cross-cutting rules (adopted as batches rule them)
-G1 one hero per screen · G2 every figure opens to its source · G3 effect shown while typing · G4 statements read as ledgers · no raw colour values outside tokens · one component per pattern (one row, one card, one chip) · motion budget (from 5.10) · chrome budget ≤ 120 px combined at 360×740 (from 3.2).
+G1 one hero per screen · G2 every figure opens to its source · G3 effect shown while typing · G4 statements read as ledgers · no raw colour values outside tokens · one component per pattern (one row, one card, one chip) · motion budget (from 5.10) · chrome budget ≤ 120 px combined at 360×740 (from 3.2) · max ONE primary CTA per screen (from 4.10).
 
 ## 5. Ruling Card (filled in at the end of each session)
 
