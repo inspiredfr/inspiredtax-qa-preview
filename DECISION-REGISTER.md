@@ -53,10 +53,10 @@
 
 | ID | Item | Status | Notes |
 |---|---|---|---|
-| 0.1 | Land all Tier 0 and Tier 1 fixes from the test branch into the main app | Open (owner merges) | No design input; about 35 fixes, 9 of them serious |
-| 0.2 | PIN length 4–8 digits and auto-lock after 5 idle minutes | Confirm | Added in Phase 1; the owner never formally ruled on it |
-| 0.3 | Retire C7 ("Undo after the estimate changed the year") | Open | The year switch was a bug, so the rule is moot |
-| 0.4 | Phone test of the own keypad (TalkBack, paste, hardware keyboard) | Open | Risk known since Round 2 |
+| 0.1 | Land all Tier 0 and Tier 1 fixes from `37674560` into `main` | In progress (PR branch) | Clean Tier 0/1 fixes without `debug.log` or superseded visual styles; owner merges (`WR-13`) |
+| 0.2 | PIN length 4–8 digits and auto-lock after 5 idle minutes | **Ruled (R9)** | Confirmed keep |
+| 0.3 | Retire C7 ("Undo after the estimate changed the year") | **Ruled (R9)** | Confirmed retire synthetic `seedNewYearEstimates` / `undoNewYearEstimates` workaround |
+| 0.4 | Phone test of the own keypad (TalkBack, paste, hardware keyboard) | Open | Risk known since Round 2 (`D37`) |
 | 0.5 | CLEAN-1 (no migrations) ends once v8.37 reaches anyone | Note | Later design changes to stored data will then need migrations |
 | 0.L | Every Tier 0/1 fix in the audit's preservation ledger | Locked | Behaviour stays; look may change |
 
